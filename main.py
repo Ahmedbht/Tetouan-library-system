@@ -1,18 +1,12 @@
 from models import Book, Member,Library
 
 library=Library("Tetouan Library")
-book1= Book("The alchemist ", "Pablo Esco,ar", 11.98, "Fiction")
-book2 = Book("Clean code", "Robert martin", 37.12, "Programming")
-book3= Book("Dune", "Frank Harbert", 15.22, "Science fiction")
-library.add_book(book1)
-library.add_book(book2)
-library.add_book(book3)
+library.add_book("The alchemist ", "Pablo Esco,ar", 11.98, "Fiction")
+library.add_book("Clean code", "Robert martin", 37.12, "Programming")
+library.add_book("Dune", "Frank Harbert", 15.22, "Science fiction")
 
-member1 = Member("Ahmed", "ahmed@gmail.com", 25)
-member2 =Member("Sara", "sara@gmail.com", 24)
-
-library.add_member(member1)
-library.add_member(member2)
+library.add_member("Ahmed", "ahmed@gmail.com", 25)
+library.add_member("Sara", "sara@gmail.com", 24)
 
 library.show_books()
 library.show_members()
@@ -25,3 +19,15 @@ library.show_books()
 
 library.return_book("Ahmed","Dune")
 library.show_books()
+
+#test pydantic validation
+print("\n--- Testing Pydantic Validation ---")
+
+#test 1 —negative price
+library.add_book("Bad Book", "Some Author", -50, "Fiction")
+
+#test 2 invalid email
+library.add_member("Bad Member", "notanemail", 25)
+
+#test 3 — invalid age
+library.add_member("Bad Member", "good@gmail.com", 200)

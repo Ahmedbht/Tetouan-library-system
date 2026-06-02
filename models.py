@@ -1,3 +1,5 @@
+from validators import BookValidator, MemberValidator
+
 class Book:
     def __init__(self, title,author,price, category):
         self.title = title
@@ -26,13 +28,29 @@ class Library:
         self.books=[]
         self.members=[]
     #ADD book to library
-    def add_book(self, book):
-        self.books.append(book)
-        print(f"Book '{book.title}' added succefully")
+   #ADD book to library
+    def add_book(self, title, author, price, category):
+        try:
+            #pydantic validates the data
+            validated = BookValidator(title=title, author=author, price=price, category=category)
+            book = Book(validated.title, validated.author, validated.price, validated.category)
+            self.books.append(book)
+            print(f"Book '{book.title}' added succefully")
+        except Exception as e:
+            #if validation fails we catch the error and print it
+            print(f"cant add book — validation failed: {e}")
+
     #method reguiter a new member
-    def add_member(self, member):
-        self.members.append(member)
-        print(f"member '{member.name}' added successfully")
+    def add_member(self, name, email, age):
+        try:
+            #pydantic validates the data
+            validated = MemberValidator(name=name, email=email, age=age)
+            member = Member(validated.name, validated.email, validated.age)
+            self.members.append(member)
+            print(f"member '{member.name}' added successfully")
+        except Exception as e:
+            #if validation fails we catch the error and print it
+            print(f"cant add member — validation failed: {e}")
     #display all books
     def show_books(self):
         print(f"\n-- Books in {self.name} --")
